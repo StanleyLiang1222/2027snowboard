@@ -633,6 +633,21 @@ export const spots = [
         winterNote: "離車站近、雪天也好順路；建議排在前往越後中里之前採買，滑雪用品一次備齊。",
         mapQuery: "モンベル 金沢店",
       },
+      {
+        name: "THE NORTH FACE 金澤",
+        nameEn: "The North Face Kanazawa Store",
+        photoSlug: "tnf-kanazawa",
+        photo: "/images/THE NORTH FACE 金澤.webp",
+        theme: "family",
+        badge: "購物",
+        highlight:
+          "位在香林坊ラモーダ 1、2 樓，賣場約 350㎡（2022 年 6 月從竪町搬來）。1 樓是日常服飾，2 樓是露營、健行等戶外裝備；滑雪前可以來補防水外套、羽絨與保暖配件，跟 mont-bell 比較著買。",
+        transport: "〒920-0961 金澤市香林坊 2-4-30 香林坊ラモーダ 1・2F。金澤站搭巴士約 10 分鐘至「香林坊」站下車即到；從住宿 SOKI KANAZAWA（武蔵ヶ辻）步行約 15 分鐘。",
+        hours: "11:00～20:00，1/1 公休（電話 076-232-2271）",
+        price: "免入場費",
+        winterNote: "位在香林坊鬧區，可以跟 21 世紀美術館、兼六園排同一天；營業時間出發前請再確認。",
+        mapQuery: "THE NORTH FACE 金沢 香林坊ラモーダ",
+      },
     ],
   },
   {
