@@ -10,6 +10,7 @@ const FIELDS = [
   { key: "phone", label: "電話" },
   { key: "checkInTime", label: "Check-in" },
   { key: "checkOutTime", label: "Check-out" },
+  { key: "price", label: "房價" },
   { key: "bookingRef", label: "訂單編號" },
   { key: "access", label: "交通方式" },
 ];
