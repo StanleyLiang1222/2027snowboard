@@ -202,12 +202,16 @@ export const days = [
     date: "01/23 (六)",
     theme: "抵達福井・恐龍廣場",
     activities: [
+      { time: "上午", text: "神戶飯店退房後參拜生田神社，再到神戶市區逛逛" },
       {
-        time: "上午",
-        text: "開啟用拱形 Pass，搭特急轉新幹線抵達福井；在 JR 福井站恐龍廣場與機械動態恐龍合影",
+        time: "中午",
+        text: "午餐吃神戶牛燒肉「神戸牛焼肉 WASSIA」（三宮北長狭通 1-20-2 TAKAI 大樓 8F，三宮站北側步行約 5 分鐘；11:30 開門，建議先打電話 078-391-3672 訂位）",
       },
-      { time: "下午", text: "飯店 Check-in 放行李，福井站周邊輕鬆散步" },
-      { time: "晚上", text: "享用在地名物料理" },
+      {
+        time: "下午",
+        text: "吃完午餐後開啟用拱形 Pass，搭特急轉新幹線前往福井；抵達後在 JR 福井站恐龍廣場與機械動態恐龍合影",
+      },
+      { time: "晚上", text: "飯店 Check-in 放行李，享用在地名物料理" },
     ],
     transport: "JR 特急/新幹線",
     passTag: "啟用 Pass D1",
@@ -271,9 +275,8 @@ export const days = [
   {
     id: 6,
     date: "01/27 (三)",
-    theme: "金澤站購物 ➔ 越後中里基地",
+    theme: "金澤 ➔ 越後中里基地",
     activities: [
-      { time: "上午", text: "金澤百番街（Rinto・Anto，位於金澤站內）逛街，採買伴手禮、雪地零食與防寒小物（各店營業時間不同）" },
       { time: "下午", text: "搭乘北陸新幹線至高崎（約 1 小時 40 分鐘，沿途欣賞信越雪山群），轉乘前往越後中里並入住「旅館 食堂 ふるさと」" },
       { time: "晚上", text: "旅館休整，備妥隔日滑雪裝備（雪地零食、防寒用品建議在高崎轉乘時先採買）" },
     ],
@@ -289,8 +292,8 @@ export const days = [
     date: "01/28 (四)",
     theme: "中里スキーセンター (Day 1)",
     activities: [
-      { time: "上午", text: "由越後中里住宿前往中里スキーセンター（直結 JR 越後中里站）" },
-      { time: "下午", text: "租借裝備（滑雪板、雪鞋、雪衣可於雪場租借；手套與帽子需自備），親子初級滑雪與雪上玩樂" },
+      { time: "上午", text: "由越後中里住宿前往中里スキーセンター（直結 JR 越後中里站），上課前租好裝備（滑雪板、雪鞋、雪衣可於雪場租借；手套與帽子需自備）" },
+      { time: "09:30～15:30", text: "滑雪教練課程（已預約；在地圖標示的「Nakazato ski center」與教練碰面，上課時間可前後調整半小時）" },
       { time: "傍晚", text: "返回「旅館 食堂 ふるさと」休息、享用晚餐" },
     ],
     transport: "住宿 ⇋ 中里スキーセンター（同在越後中里，交通方式待確認）",
@@ -395,6 +398,25 @@ export const omichoFood = [
 
 export const spots = [
   {
+    region: "神戶地區",
+    items: [
+      {
+        name: "生田神社",
+        nameEn: "Ikuta Jinja",
+        photoSlug: "ikuta-jinja",
+        photo: null,
+        theme: "family",
+        highlight:
+          "神戶市中心歷史最悠久的神社之一，相傳創建於西元 201 年，供奉稚日女尊；「神戶」這個地名據說就來自守護這座神社的「神戶（かんべ）」。以結緣、戀愛運聞名，本殿後方有一片「生田之森」，在鬧區裡難得安靜。",
+        transport: "神戶市中央區下山手通 1-2-1。JR 三ノ宮站、阪急神戶三宮站步行約 5 分鐘（由阪急西口沿「いくたロード」往北走）；離住宿東橫 INN 與 Day 2 午餐的 WASSIA 都很近。",
+        hours: "參拜 07:00～17:00（閉門時間依季節調整）；授與所・御朱印 09:00～17:00",
+        price: "免費參拜",
+        winterNote: "Day 2 上午退房後順路參拜很方便；1 月下旬仍在新年參拜期尾聲，週六人潮可能較多。電話 078-321-3851。",
+        mapQuery: "生田神社",
+      },
+    ],
+  },
+  {
     region: "福井地區",
     items: [
       {
@@ -424,21 +446,6 @@ export const spots = [
         price: null,
         winterNote: "冬季開放到 17:00，天黑得早；鳥居與參道積雪結冰時偏滑，請牽緊小朋友。",
         mapQuery: "氣比神宮",
-      },
-      {
-        name: "田中眼鏡本舗（本店）",
-        nameEn: "Tanaka Gankyo Honpo",
-        photoSlug: "tanaka-gankyo-honpo",
-        photo: "/images/田中眼鏡本舗_本店.png",
-        theme: "family",
-        badge: "購物",
-        highlight:
-          "這趟來這裡是為了買眼鏡。全日本約 9 成的眼鏡產自福井縣，這家店只賣福井產的眼鏡，從小量生產到很有個性的款式都有，全是店主親自挑選；店內品牌有アルマミカ、コンセプトY、イエローズプラス、スペックエスパス等。",
-        transport: "福井市新田塚町 701-2（Nファインシティビル 1F）。JR 福井站開車約 10 分鐘；京福巴士「新田塚」站下車步行約 3 分鐘，或えちぜん鐵道八ツ島站步行約 10 分鐘。有停車場。",
-        hours: "11:00～18:00，週三、週四公休（過年、盂蘭盆節、黃金週另有休假）",
-        price: "免入場費；鏡框價格依款式而定（官網未標示）",
-        winterNote: "要配度數鏡片的話，加工要多久、能不能免稅與刷卡，官網都沒寫，建議出發前打電話確認（0776-28-2515），並帶上目前的眼鏡度數資料。行程避開週三、週四。",
-        mapQuery: "田中眼鏡本舗 福井市新田塚町701-2",
       },
       {
         name: "越前大野城（天空之城）",
@@ -598,19 +605,6 @@ export const spots = [
         mapQuery: "妙立寺",
       },
       {
-        name: "金澤百番街",
-        nameEn: "Kanazawa Hyakubangai",
-        photoSlug: "kanazawa-station",
-        theme: "family",
-        highlight:
-          "位於金澤站內的購物商場，分為 Anto、Rinto、Anto 西三區，伴手禮、北陸名產、餐廳與超市集中，進出站動線方便，適合滑雪前補齊零食與小物；若主要目標是伴手禮，也可把車站周邊留到行程最後一次逛完。Rinto 區有「FREAK'S STORE 金沢百番街Rinto店」，可以找到 NANGA 的衣服（滑雪前想補防寒衣物可以順道逛）。",
-        transport: "JR 金澤站直結，出站即達，不需另外搭車。",
-        hours: "購物多為 08:30～20:00、餐飲約 11:00～22:00（各店不同，出發前確認）",
-        price: null,
-        winterNote: "站內暖和、免走雪地，適合帶著行李進出；若想逛傳統百貨，可改去步行約 10～15 分鐘的金澤エムザ（請事前確認營業時間）。",
-        mapQuery: "金沢百番街",
-      },
-      {
         name: "金澤 FORUS",
         nameEn: "Kanazawa FORUS",
         photoSlug: "kanazawa-forus",
@@ -681,6 +675,18 @@ export const spots = [
           { label: "最大坡度", value: "32°" },
           { label: "吊椅", value: "雙人 5 座・四人 1 座" },
         ],
+        snowNotes: [
+          {
+            label: "雪場介紹",
+            photo: "/images/雪場介紹_魔毯票與エンゼルゲレンデ.webp",
+            caption: "魔毯票在 TICKET OFFICE 購買；住宿「ふるさと」旁邊就是エンゼルゲレンデ（Angel Gelande）魔毯練習區，第一次滑雪也能一直重複練習。",
+          },
+          {
+            label: "教練約的地點",
+            photo: "/images/教練集合地點.png",
+            caption: "滑雪教練約在地圖上標示的「Nakazato ski center」碰面。",
+          },
+        ],
         kidsPark: "スマイルキッズパーク：有魔毯，可玩雪橇、雪盆，入場 ¥1,000（2 歲以上，含用具）。",
         trailMap: true,
       },
@@ -697,9 +703,8 @@ export const routePins = [
   { order: 5, name: "兼六園 ＆ 金澤城公園" },
   { order: 6, name: "金澤21世紀美術館" },
   { order: 7, name: "金澤東茶屋街（金箔體驗工坊）" },
-  { order: 8, name: "金澤百番街（金澤站內購物商場）" },
-  { order: 9, name: "旅館 食堂 ふるさと（越後中里住宿基地）" },
-  { order: 10, name: "中里スキーセンター（親子滑雪）" },
+  { order: 8, name: "旅館 食堂 ふるさと（越後中里住宿基地）" },
+  { order: 9, name: "中里スキーセンター（親子滑雪）" },
 ];
 
 export const packingList = [

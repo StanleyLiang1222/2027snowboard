@@ -5,6 +5,7 @@ import { Card } from "../components/Card";
 import { PhotoSlot } from "../components/PhotoSlot";
 import { ThemeBadge, PendingBadge } from "../components/Badge";
 import { GoogleMapsLink } from "../components/GoogleMapsLink";
+import { Lightbox } from "../components/Lightbox";
 
 const THEME_LABEL = { dino: "恐龍探索", gold: "金箔手作", family: "親子景點" };
 
@@ -81,6 +82,34 @@ function SpotDetails({ spot }) {
         <p className="text-xs uppercase tracking-wide text-ash-text">冬季提醒</p>
         <p className="mt-1 text-ivory-text/90">{spot.winterNote}</p>
       </div>
+      {spot.snowNotes && <SnowNotes notes={spot.snowNotes} />}
+    </div>
+  );
+}
+
+// 雪地通知：每個按鈕開啟對應的說明圖，用 Lightbox 全螢幕檢視，開啟後也能左右切換。
+function SnowNotes({ notes }) {
+  const [openIndex, setOpenIndex] = useState(null);
+  const photos = notes.map((n) => ({ url: encodeURI(n.photo), caption: `${n.label}｜${n.caption}` }));
+
+  return (
+    <div>
+      <p className="text-xs uppercase tracking-wide text-ash-text">雪地通知</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {notes.map((note, i) => (
+          <button
+            key={note.label}
+            type="button"
+            onClick={() => setOpenIndex(i)}
+            className="rounded-buttons border border-mist-border/40 px-4 py-1.5 text-sm text-ivory-text hover:bg-obsidian-button focus-visible:outline-2 focus-visible:outline-cobalt"
+          >
+            {note.label}
+          </button>
+        ))}
+      </div>
+      {openIndex !== null && (
+        <Lightbox photos={photos} index={openIndex} onClose={() => setOpenIndex(null)} onIndexChange={setOpenIndex} />
+      )}
     </div>
   );
 }
