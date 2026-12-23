@@ -697,7 +697,7 @@ export const spots = [
           },
           {
             label: "教練約的地點",
-            photo: "/images/教練集合地點.png",
+            photo: "/images/教練集合地點_1.png",
             caption: "滑雪教練約在地圖上標示的「Nakazato ski center」碰面。",
           },
         ],
