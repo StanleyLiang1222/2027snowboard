@@ -236,11 +236,11 @@ export function ParallaxHero() {
       {/* 桌機版 2D 視差繪圖層 */}
       <div id="parallax-canvas">
         <div className="layer" data-speed="0.08" style={{ left: "-22px", top: 0, width: "2932px", height: "1439px", zIndex: 1 }}>
-          <img src="/images/cloud.png" alt="雲" />
+          <img src="/images/cloud.webp" alt="雲" />
         </div>
 
         <div className="layer" data-speed="0.55" style={{ left: "218px", top: "917px", width: "302px", height: "472px", zIndex: 2 }}>
-          <img src="/images/tree5.png" alt="雪松" />
+          <img src="/images/tree5.webp" alt="雪松" />
         </div>
 
         <div className="wordmark" data-speed="0.18" style={{ left: "97.01px", top: "249.41px", width: "2722.94px", height: "744.5px", zIndex: 3 }}>
@@ -248,7 +248,7 @@ export function ParallaxHero() {
         </div>
 
         <div className="layer" data-speed="0.15" style={{ left: "-22px", top: "285px", width: "2932px", height: "1439px", zIndex: 4 }}>
-          <img src="/images/mountain.png" alt="雪山" />
+          <img src="/images/mountain.webp" alt="雪山" />
         </div>
 
         <div className="wordmark" data-speed="0.22" style={{ left: "731.51px", top: "-142.46px", width: "1328.85px", height: "888.662px", zIndex: 5 }}>
@@ -256,35 +256,35 @@ export function ParallaxHero() {
         </div>
 
         <div className="layer hero-visual" data-speed="0.22" data-burst="0.00022" style={{ left: "664.5px", top: "339.5px", width: "1155.2px", height: "1732px", zIndex: 8, transformOrigin: "50% 62%" }}>
-          <img src="/images/Gemini_Generated_Image_l7ddnzl7ddnzl7dd.png" alt="雪山主視覺" />
+          <img src="/images/Gemini_Generated_Image_l7ddnzl7ddnzl7dd.webp" alt="雪山主視覺" />
         </div>
 
         <div className="layer" id="gate-layer" data-speed="0.32" style={{ left: "-67px", top: "1266px", width: "2977px", height: "1968px", zIndex: 9 }}>
-          <img src="/images/金澤鼓門_1.png" alt="金澤鼓門" />
+          <img src="/images/金澤鼓門_1.webp" alt="金澤鼓門" />
         </div>
 
         <div className="layer" data-speed="0.48" data-mouse-fade="1" style={{ left: "-291px", top: "121px", width: "811px", height: "1381px", zIndex: 10 }}>
-          <img src="/images/tree2.png" alt="雪松" />
+          <img src="/images/tree2.webp" alt="雪松" />
         </div>
 
         <div className="layer" data-speed="0.5" data-mouse-fade="1" style={{ left: "2597px", top: "917px", width: "328px", height: "691px", zIndex: 11 }}>
-          <img src="/images/tree3.png" alt="雪松" />
+          <img src="/images/tree3.webp" alt="雪松" />
         </div>
 
         <div className="layer" data-speed="0.55" style={{ left: "-87px", top: "917px", width: "507px", height: "794px", zIndex: 12 }}>
-          <img src="/images/tree5.png" alt="雪松" />
+          <img src="/images/tree5.webp" alt="雪松" />
         </div>
 
         <div className="layer" id="dino-layer" data-speed="0.32" data-reveal-x="-1900" style={{ left: "139px", top: "1720px", width: "1602px", height: "1536px", zIndex: 13 }}>
-          <img src="/images/暴龍.png" alt="暴龍" style={{ transform: "scaleX(-1)" }} />
+          <img src="/images/暴龍.webp" alt="暴龍" style={{ transform: "scaleX(-1)" }} />
         </div>
 
         <div className="layer" data-speed="0.5" style={{ left: "2122px", top: "1590px", width: "1151px", height: "2937px", zIndex: 14 }}>
-          <img src="/images/tree4.png" alt="雪松" />
+          <img src="/images/tree4.webp" alt="雪松" />
         </div>
 
         <div className="layer" data-speed="0.46" style={{ left: "-510px", top: "1807px", width: "1457px", height: "3059px", zIndex: 15 }}>
-          <img src="/images/tree2.png" alt="雪松" />
+          <img src="/images/tree2.webp" alt="雪松" />
         </div>
 
         {/* 畫布底部淡出：捲到後段時畫布（overflow:hidden）會從中間切掉鼓門與樹，
@@ -295,20 +295,20 @@ export function ParallaxHero() {
       {/* 手機版直式敘事 */}
       <div id="parallax-mobile">
         <section className="m-section">
-          <div className="m-bg"><img src="/images/cloud.png" alt="雲" /></div>
-          <div className="m-bg"><img src="/images/mountain.png" alt="雪山" /></div>
-          <div className="m-snowboarder"><img src="/images/Gemini_Generated_Image_l7ddnzl7ddnzl7dd.png" alt="雪山主視覺" /></div>
+          <div className="m-bg"><img src="/images/cloud.webp" alt="雲" /></div>
+          <div className="m-bg"><img src="/images/mountain.webp" alt="雪山" /></div>
+          <div className="m-snowboarder"><img src="/images/Gemini_Generated_Image_l7ddnzl7ddnzl7dd.webp" alt="雪山主視覺" /></div>
           <div className="m-hero-title">
             <img src="/poc-parallax/setsuraku.svg" alt="雪楽" />
           </div>
         </section>
 
         <section className="m-section" id="m-dino-section">
-          <div className="m-bg"><img src="/images/金澤鼓門_1.png" alt="金澤鼓門" /></div>
+          <div className="m-bg"><img src="/images/金澤鼓門_1.webp" alt="金澤鼓門" /></div>
           <div className="m-dino-wrap">
-            <div className="m-dino"><img src="/images/暴龍.png" alt="暴龍" /></div>
-            <div className="m-tree-l"><img src="/images/tree2.png" alt="雪松" /></div>
-            <div className="m-tree-r"><img src="/images/tree4.png" alt="雪松" /></div>
+            <div className="m-dino"><img src="/images/暴龍.webp" alt="暴龍" /></div>
+            <div className="m-tree-l"><img src="/images/tree2.webp" alt="雪松" /></div>
+            <div className="m-tree-r"><img src="/images/tree4.webp" alt="雪松" /></div>
           </div>
           <div className="m-caption">福井 · 恐龍王國</div>
         </section>

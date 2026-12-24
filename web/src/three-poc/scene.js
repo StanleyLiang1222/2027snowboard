@@ -126,16 +126,16 @@ function addCutout(path, { x, y, z, height, fog = true }) {
   });
 }
 // 福井章節：恐龍剪影立在鏡頭會經過的路徑左側
-addCutout("/images/暴龍.png", { x: -9, y: -2, z: 2, height: 7 });
+addCutout("/images/暴龍.webp", { x: -9, y: -2, z: 2, height: 7 });
 // 金澤章節：鼓門置中，鏡頭快到這一段時逐漸貼近
-addCutout("/images/金澤鼓門.png", { x: 0, y: -2, z: -6, height: 6 });
+addCutout("/images/金澤鼓門.webp", { x: 0, y: -2, z: -6, height: 6 });
 // 雪山基地章節：纜車吊廂懸在鏡頭路徑右側高處
-addCutout("/images/纜車2.png", { x: 7, y: 4, z: -11, height: 4.5 });
+addCutout("/images/纜車2.webp", { x: 7, y: 4, z: -11, height: 4.5 });
 // 沿途雪松，近景不吃霧，讓輪廓保持清晰
-addCutout("/images/tree2.png", { x: -5, y: -2, z: 12, height: 8, fog: false });
-addCutout("/images/tree4.png", { x: 6, y: -2, z: 8, height: 7, fog: false });
-addCutout("/images/tree3.png", { x: -8, y: -2, z: -2, height: 5.5 });
-addCutout("/images/tree5.png", { x: 9, y: -2, z: -8, height: 4.5 });
+addCutout("/images/tree2.webp", { x: -5, y: -2, z: 12, height: 8, fog: false });
+addCutout("/images/tree4.webp", { x: 6, y: -2, z: 8, height: 7, fog: false });
+addCutout("/images/tree3.webp", { x: -8, y: -2, z: -2, height: 5.5 });
+addCutout("/images/tree5.webp", { x: 9, y: -2, z: -8, height: 4.5 });
 
 // ---- 雪地：吃霧的地面，讓遠景自然沒入夜色 ----
 const groundGeo = new THREE.PlaneGeometry(120, 120, 1, 1);

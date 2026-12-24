@@ -21,6 +21,8 @@ export function PhotoSlot({ slug, src, alt, className = "", aspect = "aspect-4/3
     <img
       src={src ? encodeURI(src) : `/images/${slug}.jpg`}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className={`${aspect} ${className} rounded-cards object-cover w-full grayscale-[15%] brightness-90 saturate-75`}
     />

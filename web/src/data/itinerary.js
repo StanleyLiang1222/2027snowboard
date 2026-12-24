@@ -159,7 +159,7 @@ export const lodgings = [
     access: null,
     note: "與中里スキーセンター同在越後中里，每天不必搭車往返雪場。雪地路面易結冰，大件行李進出請放慢腳步；暖房與烘乾設備可事先向旅館確認。",
     mapQuery: "旅館 食堂 ふるさと 越後中里",
-    photo: "/images/旅館・食堂　ふるさと.png",
+    photo: "/images/旅館・食堂　ふるさと.webp",
   },
   {
     id: "tokyo",
@@ -354,28 +354,28 @@ export const days = [
 export const fukuiFood = [
   {
     name: "越前蟹與海鮮饗宴",
-    photo: "/images/越前蟹與海鮮饗宴.png",
+    photo: "/images/越前蟹與海鮮饗宴.webp",
     tag: "冬季限定",
     note: "越前蟹其實就是雪蟹，但只有在福井縣漁港捕撈、雄性、腳上附黃色標籤認證的才稱為越前蟹；捕撈解禁期約 11 月上旬到隔年 3 月中旬，本次行程剛好在產季。蟹肉細緻緊實帶甜味、蟹黃濃郁，可到螃蟹專門店，或入住附餐的日式旅館品嚐。",
     recommend: null,
   },
   {
     name: "醬汁豬排飯",
-    photo: "/images/醬汁豬排飯.png",
+    photo: "/images/醬汁豬排飯.webp",
     tag: "福井 B 級美食",
     note: "將炸得金黃酥脆的豬排切成薄片，淋上以伍斯特醬為基底的鹹甜醬汁，鋪在白飯上，口感濃郁，大人小孩都愛。行程 Day 2 晚餐已排入。",
     recommend: "ヨーロッパ軒（歐洲軒）：當地無人不知的醬汁豬排飯名店",
   },
   {
     name: "越前蕎麥",
-    photo: "/images/越前蕎麥.png",
+    photo: "/images/越前蕎麥.webp",
     tag: "鄉土料理",
     note: "連蕎麥殼一起磨成粉再做成麵，所以麵條顏色較深、香氣更濃，多半冷吃，配蘿蔔泥、蔥花、柴魚片再沾醬汁，就是「越前蘿蔔泥蕎麥」，口感清爽。",
     recommend: null,
   },
   {
     name: "若狹牛",
-    photo: "/images/若狹牛.png",
+    photo: "/images/若狹牛.webp",
     tag: "品牌和牛",
     note: "福井的品牌和牛，肉質依品質分五個層級，只有四等以上才能以「若狹牛」名義販售，特色是肉質柔軟、大理石花紋漂亮，用燒肉、涮涮鍋這類簡單吃法就能嚐到頂級風味，福井不少餐廳都有供應。",
     recommend: null,
@@ -384,16 +384,16 @@ export const fukuiFood = [
 
 // 近江町市場美食：照片放進 public/images/ 後，把 photo 改成 "/images/檔名.png"。
 export const omichoFood = [
-  { category: "海鮮丼", name: "いきいき亭 近江町店", note: "Tabelog 海鮮丼評分榜首的 10 席吧台小店，老闆會介紹每片魚與飯量比例；招牌丼使用 14 種石川在地海產，也有小份的「ミニ金澤丼」適合食量小的人。", price: "いきいき亭丼ローカル 2,500 日圓／ミニ金澤丼 1,200 日圓", hours: "07:00～15:00（售完為止），週二休", photo: "/images/いきいき亭近江町店.png" },
-  { category: "海鮮丼", name: "魚旨", note: "壽司店出身的店主嚴選時令在地鮮魚，招牌「特得近江町盛海鮮丼」集結海膽、鮭魚卵、螃蟹、鮪魚與甘海老，醋飯講究；只營業午餐時段。", price: "特得近江町盛海鮮丼 3,800 日圓", hours: "11:00～16:00", photo: "/images/魚旨.png" },
-  { category: "海鮮丼", name: "山さん寿司 本店", note: "創業約 60 年的老舖，招牌海鮮丼鋪滿 18 種日本海鮮魚；人氣極高，用餐時段常需排隊近 2 小時，建議開店前 30 分鐘就到。", price: "海鮮丼 3,600 日圓／特上にぎり 3,500 日圓", hours: "09:00～16:00（食材售完提早結束）", photo: "/images/山さん寿司.png" },
-  { category: "海鮮丼", name: "近江町市場寿し 本店", note: "市場內少數營業到晚上的餐廳，供應迴轉壽司與海鮮丼，每日清晨從市場競標進貨；想吃晚餐海鮮丼的首選。", price: "當季海鮮丼 1,980 日圓／大名海鮮丼 3,490 日圓", hours: "08:30～20:00", photo: "/images/市場寿し.png" },
-  { category: "海鮮・和食", name: "旬彩和食 口福", note: "位於近江町いちば館 2 樓，主打海鮮丼與海鮮和食套餐，有喉黑魚三吃與螃蟹全餐；設有下挖式座位與包廂，適合帶孩子的家族悠閒用餐。", price: null, hours: null, photo: "/images/旬彩和食口福.png" },
-  { category: "能登牛", name: "能登牛 串焼き・炙り寿司 たくみ", note: "立食壽司專門店，使用最高等級 Premium A5 能登牛，招牌是以魚子醬、鮭魚卵點綴並灑金箔的豪華 3 貫盛，以及炙燒能登牛壽司。", price: "能登牛豪華絢爛 3 貫盛 2,300 日圓／炙燒能登牛壽司（2 貫）1,000 日圓", hours: "10:00～16:00，週二～四休", photo: "/images/能登牛串焼き_炙り寿司.png" },
-  { category: "能登牛", name: "能登牛すき焼き やおき", note: "市場內唯一的壽喜燒專門店，採 Premium A5 能登牛並用金澤在地的大野醬油調味；僅 14 個吧台座位，半自助式用餐。", price: "肉量最多的「松」5,800 日圓", hours: "11:00～14:30、16:30～20:30，週二、三休", photo: "/images/やおき.png" },
-  { category: "小吃", name: "近江町コロッケ（世界の食品 ダイヤモンド L-Ⅱ）", note: "金澤名物的現炸可樂餅，有甘海老、喉黑魚、蟹肉奶油等口味，也有古早味與能登牛炸肉餅，一個約 250～480 日圓，適合小朋友當點心。", price: "古早味可樂餅 260 日圓", hours: "08:00～16:00（售完為止）", photo: "/images/近江町コロッケ.png" },
-  { category: "小吃", name: "忠村水產", note: "市場「店前立食」文化的始祖店，可現場吃生海膽與生牡蠣；11～3 月的冬季還有機會吃到松葉蟹、香箱蟹。", price: "特上生海膽 800 日圓起／真牡蠣 1,000 日圓起", hours: "09:00～17:00（週日、國定假日到 15:00），週三休", photo: "/images/忠村水產.png" },
-  { category: "小吃", name: "大口水產 ヤキヤキコーナー", note: "創業於 1940 年、市場內最大的鮮魚店，店前現烤區可吃到帆立貝串、紋甲魷魚鬚，也有炸喉黑魚與松葉蟹天婦羅。", price: "甜醬燒帆立貝串 650 日圓／紋甲魷魚鬚 500 日圓", hours: "09:00～17:00，週三休", photo: "/images/大口水產.png" },
+  { category: "海鮮丼", name: "いきいき亭 近江町店", note: "Tabelog 海鮮丼評分榜首的 10 席吧台小店，老闆會介紹每片魚與飯量比例；招牌丼使用 14 種石川在地海產，也有小份的「ミニ金澤丼」適合食量小的人。", price: "いきいき亭丼ローカル 2,500 日圓／ミニ金澤丼 1,200 日圓", hours: "07:00～15:00（售完為止），週二休", photo: "/images/いきいき亭近江町店.webp" },
+  { category: "海鮮丼", name: "魚旨", note: "壽司店出身的店主嚴選時令在地鮮魚，招牌「特得近江町盛海鮮丼」集結海膽、鮭魚卵、螃蟹、鮪魚與甘海老，醋飯講究；只營業午餐時段。", price: "特得近江町盛海鮮丼 3,800 日圓", hours: "11:00～16:00", photo: "/images/魚旨.webp" },
+  { category: "海鮮丼", name: "山さん寿司 本店", note: "創業約 60 年的老舖，招牌海鮮丼鋪滿 18 種日本海鮮魚；人氣極高，用餐時段常需排隊近 2 小時，建議開店前 30 分鐘就到。", price: "海鮮丼 3,600 日圓／特上にぎり 3,500 日圓", hours: "09:00～16:00（食材售完提早結束）", photo: "/images/山さん寿司.webp" },
+  { category: "海鮮丼", name: "近江町市場寿し 本店", note: "市場內少數營業到晚上的餐廳，供應迴轉壽司與海鮮丼，每日清晨從市場競標進貨；想吃晚餐海鮮丼的首選。", price: "當季海鮮丼 1,980 日圓／大名海鮮丼 3,490 日圓", hours: "08:30～20:00", photo: "/images/市場寿し.webp" },
+  { category: "海鮮・和食", name: "旬彩和食 口福", note: "位於近江町いちば館 2 樓，主打海鮮丼與海鮮和食套餐，有喉黑魚三吃與螃蟹全餐；設有下挖式座位與包廂，適合帶孩子的家族悠閒用餐。", price: null, hours: null, photo: "/images/旬彩和食口福.webp" },
+  { category: "能登牛", name: "能登牛 串焼き・炙り寿司 たくみ", note: "立食壽司專門店，使用最高等級 Premium A5 能登牛，招牌是以魚子醬、鮭魚卵點綴並灑金箔的豪華 3 貫盛，以及炙燒能登牛壽司。", price: "能登牛豪華絢爛 3 貫盛 2,300 日圓／炙燒能登牛壽司（2 貫）1,000 日圓", hours: "10:00～16:00，週二～四休", photo: "/images/能登牛串焼き_炙り寿司.webp" },
+  { category: "能登牛", name: "能登牛すき焼き やおき", note: "市場內唯一的壽喜燒專門店，採 Premium A5 能登牛並用金澤在地的大野醬油調味；僅 14 個吧台座位，半自助式用餐。", price: "肉量最多的「松」5,800 日圓", hours: "11:00～14:30、16:30～20:30，週二、三休", photo: "/images/やおき.webp" },
+  { category: "小吃", name: "近江町コロッケ（世界の食品 ダイヤモンド L-Ⅱ）", note: "金澤名物的現炸可樂餅，有甘海老、喉黑魚、蟹肉奶油等口味，也有古早味與能登牛炸肉餅，一個約 250～480 日圓，適合小朋友當點心。", price: "古早味可樂餅 260 日圓", hours: "08:00～16:00（售完為止）", photo: "/images/近江町コロッケ.webp" },
+  { category: "小吃", name: "忠村水產", note: "市場「店前立食」文化的始祖店，可現場吃生海膽與生牡蠣；11～3 月的冬季還有機會吃到松葉蟹、香箱蟹。", price: "特上生海膽 800 日圓起／真牡蠣 1,000 日圓起", hours: "09:00～17:00（週日、國定假日到 15:00），週三休", photo: "/images/忠村水產.webp" },
+  { category: "小吃", name: "大口水產 ヤキヤキコーナー", note: "創業於 1940 年、市場內最大的鮮魚店，店前現烤區可吃到帆立貝串、紋甲魷魚鬚，也有炸喉黑魚與松葉蟹天婦羅。", price: "甜醬燒帆立貝串 650 日圓／紋甲魷魚鬚 500 日圓", hours: "09:00～17:00，週三休", photo: "/images/大口水產.webp" },
 ];
 
 export const spots = [
@@ -404,7 +404,7 @@ export const spots = [
         name: "生田神社",
         nameEn: "Ikuta Jinja",
         photoSlug: "ikuta-jinja",
-        photo: "/images/生田神社.png",
+        photo: "/images/生田神社.webp",
         theme: "family",
         highlight:
           "神戶市中心歷史最悠久的神社之一，相傳創建於西元 201 年，供奉稚日女尊；「神戶」這個地名據說就來自守護這座神社的「神戶（かんべ）」。以結緣、戀愛運聞名，本殿後方有一片「生田之森」，在鬧區裡難得安靜。",
@@ -418,7 +418,7 @@ export const spots = [
         name: "神戶港（美利堅公園・神戶港塔）",
         nameEn: "Port of Kobe / Meriken Park",
         photoSlug: "kobe-port",
-        photo: "/images/神戶港.png",
+        photo: "/images/神戶港.webp",
         theme: "family",
         highlight:
           "神戶港邊的海濱公園，地標是紅色鼓形的神戶港塔（2024 年整修後新增屋上甲板與光之博物館），旁邊有「BE KOBE」大型字樣拍照點與神戶海洋博物館，對岸是 Harborland 摩天輪。夜晚港塔與海面燈光倒影很漂亮，是 Day 1 晚上散步看夜景的主要地點。",
@@ -437,7 +437,7 @@ export const spots = [
         name: "福井縣立恐龍博物館",
         nameEn: "Fukui Prefectural Dinosaur Museum",
         photoSlug: "fukui-dinosaur-museum",
-        photo: "/images/福井縣立恐龍博物館.png",
+        photo: "/images/福井縣立恐龍博物館.webp",
         theme: "dino",
         highlight:
           "世界三大恐龍博物館之一！館內展示超過 50 具完整恐龍化石骨骼、動態暴龍機械模型與 13 公尺高恐龍之塔，並設有室內化石研究與模擬挖掘體驗。",
@@ -451,7 +451,7 @@ export const spots = [
         name: "氣比神宮",
         nameEn: "Kehi Jingu",
         photoSlug: "kehi-jingu",
-        photo: "/images/氣比神宮.png",
+        photo: "/images/氣比神宮.webp",
         theme: "family",
         highlight:
           "位於敦賀市的神社，木造大鳥居高達 11 公尺，與廣島的嚴島神社、奈良的春日大社並列「日本三大木造大鳥居」。詩聖松尾芭蕉曾到訪，境內設有他的雕像與俳句碑；也以結緣、戀愛運聞名。",
@@ -465,7 +465,7 @@ export const spots = [
         name: "越前大野城（天空之城）",
         nameEn: "Echizen Ono Castle",
         photoSlug: "echizen-ono-castle",
-        photo: "/images/越前大野城（天空之城）.png",
+        photo: "/images/越前大野城（天空之城）.webp",
         theme: "family",
         highlight:
           "由織田信長的武將金森長近在 1576 年花四年建成。每年 10 月下旬到隔年 4 月底，特別是 11 月，常出現雲海，從附近的犬山眺望，城像漂浮在雲中，有「天空之城」之稱。",
@@ -497,7 +497,7 @@ export const spots = [
         name: "近江町市場",
         nameEn: "Omicho Market",
         photoSlug: "omicho-market",
-        photo: "/images/近江町市場.png",
+        photo: "/images/近江町市場.webp",
         theme: "family",
         highlight:
           "成立於 1721 年、超過 300 年歷史的市場，是金澤最大、北陸最具代表性的傳統市場，有「金澤人的廚房」之稱。170 多間店舖聚集，日本海直送的海鮮、加賀食材、能登牛與各式平價小吃一應俱全；整個市場有屋頂遮蔽，雨雪天也能逛。緊鄰金澤城，離兼六園也不遠。",
@@ -511,7 +511,7 @@ export const spots = [
         name: "金澤城公園",
         nameEn: "Kanazawa Castle Park",
         photoSlug: "kanazawa-castle",
-        photo: "/images/金澤城.png",
+        photo: "/images/金澤城.webp",
         theme: "family",
         highlight:
           "曾是加賀藩前田家統治的核心據點，天守閣 1602 年遭雷擊燒毀後未再重建。園內石川門、三十間長屋、鶴丸倉庫為國家重要文化財；菱櫓、五十間長屋、橋爪門續櫓是 2001 年以傳統工法復原，內部可參觀。與兼六園相距很近，適合連續參觀。",
@@ -538,7 +538,7 @@ export const spots = [
         name: "金澤21世紀美術館",
         nameEn: "21st Century Museum",
         photoSlug: "21st-century-museum",
-        photo: "/images/21世紀美術館.png",
+        photo: "/images/21世紀美術館.webp",
         theme: "family",
         highlight:
           "以「與城市共生的開放式美術館」為概念的圓形玻璃帷幕建築，外觀看不到明顯正門。最著名展品為林德羅・厄利什的《泳池》（The Swimming Pool），可體驗水上與水下的錯覺互動拍照，進入泳池需另外購票。距兼六園不遠，可與兼六園排在同一個上午～中午。",
@@ -552,7 +552,7 @@ export const spots = [
         name: "東茶屋街・金箔工藝體驗",
         nameEn: null,
         photoSlug: "higashi-chaya",
-        photo: "/images/東茶屋街.png",
+        photo: "/images/東茶屋街.webp",
         theme: "gold",
         highlight:
           "保留江戶風情的木造老街，被指定為國家重要傳統建造物群保存地區，整排格子窗茶屋沿石板路排列；部分茶屋改建為餐廳、咖啡店與工藝店，可品嚐和菓子、抹茶與金箔甜點。9 歲孩子可親自體驗在木筷、小木盒上貼付真金箔（約 40～60 分鐘），課後再享用人手一支的金箔冰淇淋。",
@@ -566,7 +566,7 @@ export const spots = [
         name: "主計町茶屋街",
         nameEn: "Kazuemachi Chaya District",
         photoSlug: "kazuemachi-chaya",
-        photo: "/images/主計町茶屋街.png",
+        photo: "/images/主計町茶屋街.webp",
         theme: "family",
         highlight:
           "（備選）金澤三大茶屋街之一，兩側是千本格子的老屋，同樣是國家重要傳統建造物群保存地區。白天適合拍古街與淺野川，傍晚燈光亮起更有情調；街尾有「暗坂」與「明坂」兩條石階。距東茶屋街步行約 5 分鐘，可順遊。",
@@ -580,7 +580,7 @@ export const spots = [
         name: "長町武家屋敷跡・野村家",
         nameEn: "Nagamachi Samurai District",
         photoSlug: "nagamachi-buke",
-        photo: "/images/長町武家屋敷跡.png",
+        photo: "/images/長町武家屋敷跡.webp",
         theme: "family",
         highlight:
           "（備選）過去加賀藩中級武士居住的區域，保留土牆、石板路與傳統街景；冬季會在土牆外鋪上稻草蓆「薦掛」，是金澤獨有的冬日風景。「武家屋敷跡 野村家」是區域內唯一開放參觀的武家屋敷，庭園曾入選美國庭園專門誌 2003 年日本庭園排行第 3 名，並獲米其林綠色指南 2 星。",
@@ -594,7 +594,7 @@ export const spots = [
         name: "尾山神社",
         nameEn: "Oyama Shrine",
         photoSlug: "oyama-shrine",
-        photo: "/images/尾山神社.png",
+        photo: "/images/尾山神社.webp",
         theme: "family",
         highlight:
           "（備選）1873 年創建，供奉加賀藩首代藩主前田利家與其正室松。入口的「神門」融合和、漢、洋三種樣式，頂端彩色玻璃窗在陽光下特別醒目，已指定為國家重要文化財。就在香林坊旁邊，離金澤城與長町武家屋敷不遠。",
@@ -608,7 +608,7 @@ export const spots = [
         name: "西茶屋街・妙立寺（忍者寺）",
         nameEn: "Nishi Chaya District / Myoryuji",
         photoSlug: "myoryuji",
-        photo: "/images/妙立寺（忍者寺）.png",
+        photo: "/images/妙立寺（忍者寺）.webp",
         theme: "family",
         highlight:
           "（備選）西茶屋街是金澤三大茶屋街之一，規模比東茶屋街小、較適合悠閒散步，街區內有茶屋資料館、咖啡店與和菓子老舖。旁邊的妙立寺因設計大量隱藏機關被暱稱為「忍者寺」，外觀 2 層、實際為 7 層構造，有 23 個房間與 29 座階梯；完全預約制導覽，約 40 分鐘，堂內全程禁止攝影，對 9 歲孩子相當有趣。",
@@ -622,7 +622,7 @@ export const spots = [
         name: "金澤 FORUS",
         nameEn: "Kanazawa FORUS",
         photoSlug: "kanazawa-forus",
-        photo: "/images/金澤 FORUS.png",
+        photo: "/images/金澤 FORUS.webp",
         theme: "family",
         highlight:
           "東口步行約 1 分鐘的購物商場，約 180 家店面，5 樓設有北陸首間寶可夢中心，適合帶 9 歲孩子順逛。",
@@ -636,7 +636,7 @@ export const spots = [
         name: "mont-bell 金澤店",
         nameEn: "mont-bell Kanazawa",
         photoSlug: "montbell-kanazawa",
-        photo: "/images/mont-bell 金澤店.png",
+        photo: "/images/mont-bell 金澤店.webp",
         theme: "family",
         highlight:
           "日本戶外品牌 mont-bell 的大型直營店，賣場約 350 坪，並設有 Factory Outlet 商品區；滑雪前可在這裡補齊保暖中層衣、毛帽、手套與雪地襪（雪場不提供手套與帽子租借）。",
@@ -697,7 +697,7 @@ export const spots = [
           },
           {
             label: "教練約的地點",
-            photo: "/images/教練集合地點_1.png",
+            photo: "/images/教練集合地點_1.webp",
             caption: "滑雪教練約在地圖上標示的「Nakazato ski center」碰面。",
           },
         ],

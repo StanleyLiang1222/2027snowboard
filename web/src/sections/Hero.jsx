@@ -201,7 +201,7 @@ function CinematicHero({ onVideoUnavailable }) {
             muted
             playsInline
             preload="auto"
-            poster="/images/hero-snow-scenery.jpg"
+            poster="/images/hero-snow-scenery.webp"
             onError={() => onVideoUnavailable?.()}
             className="absolute inset-0 h-full w-full object-cover"
             style={{ filter: "brightness(1.35) saturate(1.15) contrast(1.05)" }}

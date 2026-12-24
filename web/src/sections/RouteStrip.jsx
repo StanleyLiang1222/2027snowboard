@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { routePins } from "../data/itinerary";
 import { SectionContainer } from "../components/SectionContainer";
-import { RouteFlightMap } from "../components/RouteFlightMap";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const HAS_MAPBOX_TOKEN = Boolean(import.meta.env.VITE_MAPBOX_TOKEN);
+
+// Mapbox GL 套件約 1.7 MB，拆成獨立 chunk：只有桌機才會下載，手機／平板完全不載入。
+const RouteFlightMap = lazy(() =>
+  import("../components/RouteFlightMap").then((m) => ({ default: m.RouteFlightMap })),
+);
 
 // 跟下方逐日行程時間軸內容重複，只在桌機顯示；手機/平板直接不渲染這個區塊。
 // 有 Mapbox Token 時顯示真實地形的路線飛行動畫，還沒設定 Token 前先用簡化清單頂著。
@@ -45,7 +49,13 @@ export function RouteStrip() {
 
   return (
     <SectionContainer eyebrow="Route" title="路線總覽">
-      {HAS_MAPBOX_TOKEN ? <RouteFlightMap /> : <SimpleRouteList />}
+      {HAS_MAPBOX_TOKEN ? (
+        <Suspense fallback={<SimpleRouteList />}>
+          <RouteFlightMap />
+        </Suspense>
+      ) : (
+        <SimpleRouteList />
+      )}
     </SectionContainer>
   );
 }
