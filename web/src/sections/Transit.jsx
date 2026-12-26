@@ -1,7 +1,203 @@
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { transit } from "../data/itinerary";
 import { SectionContainer } from "../components/SectionContainer";
 import { Card } from "../components/Card";
 import { ThemeBadge, PendingBadge } from "../components/Badge";
+
+// 列車時刻表：收折顯示，★ 為建議銜接的班次
+function Timetables({ items }) {
+  if (!items?.length) return null;
+  const count = items.reduce((n, t) => n + t.rows.length, 0);
+  return (
+    <details className="group/tt mt-1.5">
+      <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-champagne-gold">
+        <span className="transition-transform group-open/tt:rotate-90">▸</span>
+        列車時刻表{count > 0 && `（${count} 班）`}
+      </summary>
+      <div className="mt-1.5 flex flex-col gap-2 border-l border-slate-border/40 pl-3">
+        {items.map((t, i) => (
+          <div key={i}>
+            {t.title && <p className="text-xs font-medium text-ivory-text">{t.title}</p>}
+            {t.rows.length > 0 && (
+              <ul className="flex flex-col gap-0.5 text-xs">
+                {t.rows.map((r) => (
+                  <li key={r.t} className={`flex flex-wrap gap-x-2 ${r.rec ? "text-champagne-gold" : "text-ash-text"}`}>
+                    <span className="whitespace-nowrap tabular-nums">{r.rec ? "★ " : ""}{r.t}</span>
+                    <span>
+                      {r.train}
+                      {r.pf && `（${r.pf}）`}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {t.note && <p className="mt-0.5 text-xs text-ash-text/70">{t.note}</p>}
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+// 手機版：一段路線的票價與時刻（取代桌機版表格，改用直式卡片）
+function FareBlock({ f }) {
+  const price = (adult, child, strong) => (
+    <p className={`mt-1 text-sm ${strong ? "text-champagne-gold" : "text-ivory-text/90"}`}>
+      大人 {adult}・兒童 {child}
+    </p>
+  );
+  return (
+    <div className="rounded-cards bg-graphite-card p-5">
+      <p className="font-display text-base font-medium text-ivory-text">{f.route}</p>
+      <p className="mt-0.5 text-xs text-ash-text">{f.trains}</p>
+      {!f.legs && (
+        <>
+          <p className="text-xs text-ash-text">{f.breakdown}</p>
+          {price(f.adult, f.child, true)}
+        </>
+      )}
+      <Timetables items={f.timetables} />
+      {f.legs && (
+        <ol className="mt-4 flex flex-col gap-4">
+          {f.legs.map((l, i) => (
+            <li key={l.leg} className="border-l border-slate-border/40 pl-3">
+              <p className="text-sm text-ivory-text">
+                <span className="text-champagne-gold">{i + 1}. </span>
+                {l.leg}
+              </p>
+              <p className="text-xs text-ash-text">{l.trains}</p>
+              <p className="text-xs text-ash-text">{l.breakdown}</p>
+              {price(l.adult, l.child)}
+              <Timetables items={l.timetables} />
+            </li>
+          ))}
+        </ol>
+      )}
+      {f.legs && (
+        <div className="mt-4 border-t border-slate-border/40 pt-3">
+          {!f.reference && (
+            <p className="text-xs text-ash-text">
+              分開買合計 <span className="line-through">大人 {f.legsTotal.adult}・兒童 {f.legsTotal.child}</span>
+            </p>
+          )}
+          <p className="mt-1 font-medium text-ivory-text">{f.reference ? "分段購買合計（參考）" : "通票價（通しのきっぷ）"}</p>
+          <p className="text-xs text-ash-text">{f.breakdown}</p>
+          {price(f.adult, f.child, true)}
+        </div>
+      )}
+      {f.ja && (
+        <div className="mt-4 rounded-lg border border-champagne-gold/40 bg-champagne-gold/10 p-3">
+          <p className="text-xs font-semibold tracking-wide text-champagne-gold">給站務員看（みどりの窓口）</p>
+          <p lang="ja" className="mt-1 text-base leading-relaxed text-ivory-text">
+            {f.ja}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 手機版：點某一天後全螢幕顯示當天的票價、時刻表、轉乘指南。
+// 用 portal 掛到 body，才不會吃到所在區塊的淺色 data-tone。
+function DayModal({ day, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${day.day} 交通資訊`}
+      className="fixed inset-0 z-50 flex flex-col bg-onyx-canvas text-ivory-text"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-slate-border/40 px-5 py-4">
+        <div>
+          <p className="font-display text-lg font-medium text-ivory-text">{day.day}</p>
+          <p className="text-xs text-ash-text">{day.date}</p>
+        </div>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          className="rounded-buttons border border-mist-border/40 px-4 py-1.5 text-sm text-ivory-text hover:bg-obsidian-button focus-visible:outline-2 focus-visible:outline-cobalt"
+        >
+          關閉
+        </button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-5 pb-32">
+        <div className="flex flex-col gap-4">
+          {day.fares.map((f) => (
+            <FareBlock key={f.route} f={f} />
+          ))}
+        </div>
+        {day.guides.map((g) => (
+          <div key={g.id} className="mt-8">
+            <RouteGuide routes={g} />
+          </div>
+        ))}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+// 依「Day N」把票價與轉乘指南分組，給手機版選單用
+function groupByDay(pass) {
+  const days = [];
+  for (const f of pass.fares) {
+    let d = days.find((x) => x.day === f.day);
+    if (!d) days.push((d = { day: f.day, date: f.date, fares: [], guides: [] }));
+    d.fares.push(f);
+  }
+  for (const d of days) d.guides = (transit.routeGuides ?? []).filter((g) => g.title.startsWith(`${d.day} `));
+  return days;
+}
+
+function DayMenu({ pass }) {
+  const [open, setOpen] = useState(null);
+  const days = groupByDay(pass);
+  return (
+    <div className="mt-5 md:hidden">
+      <p className="text-xs font-semibold uppercase tracking-wide text-ash-text">點選日期查看票價、時刻表與轉乘指南</p>
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {days.map((d) => {
+          const main = d.fares.find((f) => !f.reference);
+          return (
+            <button
+              key={d.day}
+              type="button"
+              onClick={() => setOpen(d)}
+              className="rounded-cards border border-slate-border/40 bg-obsidian-button p-4 text-left hover:border-champagne-gold/60 focus-visible:outline-2 focus-visible:outline-cobalt"
+            >
+              <p className="font-display text-base font-medium text-ivory-text">{d.day}</p>
+              <p className="text-xs text-ash-text">{d.date}</p>
+              <p className="mt-2 text-sm text-ivory-text/90">{main.route.replace(/（.*?）/g, "")}</p>
+              <p className="mt-1 text-xs text-champagne-gold">大人 {main.adult}</p>
+              <p className="text-xs text-champagne-gold">兒童 {main.child}</p>
+            </button>
+          );
+        })}
+      </div>
+      {pass.fareTotal && (
+        <p className="mt-3 text-sm text-ivory-text/90">
+          合計：大人 {pass.fareTotal.adult}・兒童 {pass.fareTotal.child}（全家 {pass.fareTotal.family}）
+        </p>
+      )}
+      {open && <DayModal day={open} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
 
 function RouteGuide({ routes }) {
   return (
@@ -124,8 +320,9 @@ export function Transit() {
                 </li>
               ))}
             </ul>
+            {pass.fares && <DayMenu pass={pass} />}
             {pass.fares && (
-              <div className="mt-5 overflow-x-auto">
+              <div className="mt-5 hidden overflow-x-auto md:block">
                 <table className="w-full min-w-xl text-left text-sm">
                   <thead>
                     <tr className="border-b border-slate-border/40 text-xs font-semibold uppercase tracking-wide text-ash-text">
@@ -139,7 +336,7 @@ export function Transit() {
                     // 多段路線（Day 2、Day 6）：先列各段單買價，再列建議的通票價
                     <tbody key={f.route} className="border-b border-slate-border/20 text-ivory-text/90">
                       <tr className="align-top">
-                        <td className="pt-3 pr-4 whitespace-nowrap" rowSpan={1 + (f.legs ? f.legs.length + 2 : 0) + (f.ja ? 1 : 0)}>
+                        <td className="pt-3 pr-4 whitespace-nowrap" rowSpan={1 + (f.legs ? f.legs.length + (f.reference ? 1 : 2) : 0) + (f.ja ? 1 : 0)}>
                           <p className="font-medium text-ivory-text">{f.day}</p>
                           <p className="text-xs text-ash-text">{f.date}</p>
                         </td>
@@ -147,6 +344,7 @@ export function Transit() {
                           <p className="font-medium text-ivory-text">{f.route}</p>
                           <p className="text-xs text-ash-text">{f.trains}</p>
                           {!f.legs && <p className="text-xs text-ash-text">{f.breakdown}</p>}
+                          <Timetables items={f.timetables} />
                         </td>
                         <td className={`${f.legs ? "pt-3" : "py-3"} pr-4 text-right whitespace-nowrap text-champagne-gold`}>
                           {!f.legs && f.adult}
@@ -164,12 +362,24 @@ export function Transit() {
                             </p>
                             <p className="text-xs text-ash-text">{l.trains}</p>
                             <p className="text-xs text-ash-text">{l.breakdown}</p>
+                            <Timetables items={l.timetables} />
                           </td>
                           <td className="py-1.5 pr-4 text-right whitespace-nowrap">{l.adult}</td>
                           <td className="py-1.5 text-right whitespace-nowrap">{l.child}</td>
                         </tr>
                       ))}
-                      {f.legs && (
+                      {f.legs && f.reference && (
+                        // 參考路線：只列分段合計，不計入總計
+                        <tr className="align-top">
+                          <td className="pt-1.5 pb-3 pr-4 pl-3">
+                            <p className="font-medium text-ivory-text">分段購買合計（參考）</p>
+                            <p className="text-xs text-ash-text">{f.breakdown}</p>
+                          </td>
+                          <td className="pt-1.5 pb-3 pr-4 text-right whitespace-nowrap text-champagne-gold">{f.adult}</td>
+                          <td className="pt-1.5 pb-3 text-right whitespace-nowrap text-champagne-gold">{f.child}</td>
+                        </tr>
+                      )}
+                      {f.legs && !f.reference && (
                         <>
                           <tr className="text-ash-text">
                             <td className="py-1.5 pr-4 pl-3 text-xs">分開買合計</td>
@@ -218,9 +428,12 @@ export function Transit() {
         ))}
       </div>
 
-      {transit.routeGuides?.map((g) => (
-        <RouteGuide key={g.id} routes={g} />
-      ))}
+      {/* 手機版轉乘指南收進每日選單的 modal 裡 */}
+      <div className="hidden md:block">
+        {transit.routeGuides?.map((g) => (
+          <RouteGuide key={g.id} routes={g} />
+        ))}
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         {transit.selfPay.map((item) => (
