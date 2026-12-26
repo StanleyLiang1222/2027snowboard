@@ -120,6 +120,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 固定選單約 68px 高：點選單跳到區塊時，標題留在選單下方不被蓋住 */
+  scroll-padding-top: 5.5rem;
 }
 
 body {

@@ -3,6 +3,64 @@ import { SectionContainer } from "../components/SectionContainer";
 import { Card } from "../components/Card";
 import { ThemeBadge, PendingBadge } from "../components/Badge";
 
+function RouteGuide({ routes }) {
+  return (
+    <div className="mb-6">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h3 className="font-display text-lg font-medium text-ivory-text">{routes.title}</h3>
+        <ThemeBadge theme="pass">{routes.date}</ThemeBadge>
+      </div>
+      <div className={`grid gap-4 ${routes.options.length > 1 ? "lg:grid-cols-2" : ""}`}>
+        {routes.options.map((opt) => (
+          <Card key={opt.id}>
+            <div className="flex flex-wrap items-center gap-2">
+              <ThemeBadge theme="gold">{opt.tag}</ThemeBadge>
+              <h4 className="font-display text-base font-medium text-ivory-text">{opt.name}</h4>
+            </div>
+            <ol className="mt-5 flex flex-col gap-5">
+              {opt.steps.map((step, i) => (
+                <li key={i} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cobalt bg-cobalt/15 text-xs font-medium text-ivory-text">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-ash-text">{step.leg}</p>
+                    <p className="font-display text-base font-medium text-ivory-text">{step.station}</p>
+                    <ul className="mt-1 flex flex-col gap-0.5 text-sm text-champagne-gold">
+                      {step.platforms.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                    <ul className="mt-2 flex flex-col gap-1 text-sm leading-relaxed text-ivory-text/90">
+                      {step.notes.map((n, j) => (
+                        <li key={j} className="flex gap-2">
+                          <span className="text-ash-text">・</span>
+                          {n}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        ))}
+      </div>
+      <Card className="mt-4 p-5 sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-ash-text">現場確認小提醒</p>
+        <ul className="mt-2 flex flex-col gap-2 text-sm leading-relaxed text-ivory-text/90">
+          {routes.tips.map((t, i) => (
+            <li key={i} className="flex gap-2">
+              <span className="text-champagne-gold">・</span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}
+
 export function Transit() {
   return (
     <SectionContainer id="transit" eyebrow="Flights & Rail Pass" title="航班與交通票券配置">
@@ -54,6 +112,10 @@ export function Transit() {
           </Card>
         ))}
       </div>
+
+      {transit.routeGuides?.map((g) => (
+        <RouteGuide key={g.id} routes={g} />
+      ))}
 
       <div className="grid gap-4 sm:grid-cols-3">
         {transit.selfPay.map((item) => (
