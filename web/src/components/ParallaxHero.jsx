@@ -55,17 +55,14 @@ export function ParallaxHero() {
 
     function applyDesktopScroll() {
       const y = window.scrollY;
-      const hudStatusEl = document.getElementById("hud-status");
 
       // 一旦捲動超過視差雪景/鼓門區域 (y > 3500px)，視差位移即凍結上限，
       // 防止遠景雲層 (cloud.png) 與雪山無限向下漂移遮擋下方的行程卡片。
       const parallaxY = Math.min(y, 3500);
 
       // 金澤鼓門在設計稿：top = 1266px, height = 1968px
-      // 鼓門頂端在當前螢幕視窗中的 pixel 位置 = (1266 * zoom) - (y * 0.32)
-      const gateTopScreen = 1266 * zoom - y * 0.32;
+      // 鼓門頂端在螢幕上的位置 = (1266 * zoom) - (y * 0.32)，到達畫面 15% 高時視為完全呈現
       const gateThresholdScreen = window.innerHeight * 0.15;
-      const isGateFullyVisible = gateTopScreen <= gateThresholdScreen;
 
       const yGateFull = (1266 * zoom - gateThresholdScreen) / 0.32;
       const scrollAfterGate = y - yGateFull;
@@ -109,26 +106,6 @@ export function ParallaxHero() {
         }
 
         el.style.transform = `translate(${dx}px, ${dy}px)${scaleStr}`;
-      }
-
-      if (hudStatusEl) {
-        if (!isGateFullyVisible) {
-          hudStatusEl.textContent = "鼓門狀態：進入畫面中 (恐龍等待登場)";
-          hudStatusEl.style.color = "#666";
-        } else if (scrollAfterGate <= ENTER_WINDOW_PX) {
-          const pct = Math.round(smoothstep(0, ENTER_WINDOW_PX, scrollAfterGate) * 100);
-          hudStatusEl.textContent = `鼓門狀態：已完全呈現 ➔ 恐龍登場 (${pct}%)`;
-          hudStatusEl.style.color = "#d97706";
-        } else if (scrollAfterGate <= ENTER_WINDOW_PX + HOLD_WINDOW_PX) {
-          hudStatusEl.textContent = "鼓門狀態：已完全呈現 ➔ 恐龍登場 (停留中)";
-          hudStatusEl.style.color = "#16a34a";
-        } else if (scrollAfterGate <= ENTER_WINDOW_PX + HOLD_WINDOW_PX + EXIT_WINDOW_PX) {
-          hudStatusEl.textContent = "鼓門狀態：已完全呈現 ➔ 恐龍退場中";
-          hudStatusEl.style.color = "#dc2626";
-        } else {
-          hudStatusEl.textContent = "鼓門狀態：已完全呈現 (恐龍已離場)";
-          hudStatusEl.style.color = "#888";
-        }
       }
 
       const scrollFade = reduce ? 1 : 1 - smoothstep(0, SCROLL_FADE_END, y);
@@ -226,13 +203,6 @@ export function ParallaxHero() {
 
   return (
     <>
-      <div id="parallax-hud">
-        <div><b>Phase 1 POC</b> — 2D 視差雪景 × 金澤鼓門</div>
-        <div id="hud-status" style={{ marginTop: "4px", fontWeight: 600, color: "#888" }}>
-          鼓門狀態：偵測中...
-        </div>
-      </div>
-
       {/* 桌機版 2D 視差繪圖層 */}
       <div id="parallax-canvas">
         <div className="layer" data-speed="0.08" style={{ left: "-22px", top: 0, width: "2932px", height: "1439px", zIndex: 1 }}>
@@ -298,8 +268,10 @@ export function ParallaxHero() {
           <div className="m-bg"><img src="/images/cloud.webp" alt="雲" /></div>
           <div className="m-bg"><img src="/images/mountain.webp" alt="雪山" /></div>
           <div className="m-snowboarder"><img src="/images/Gemini_Generated_Image_l7ddnzl7ddnzl7dd.webp" alt="雪山主視覺" /></div>
+          {/* 手機版標題直排，放在滑雪者後面 */}
           <div className="m-hero-title">
-            <img src="/poc-parallax/setsuraku.svg" alt="雪楽" />
+            <img className="m-wm-snow" src="/poc-parallax/snow-travel-vertical.svg" alt="SNOW TRAVEL" />
+            <img className="m-wm-kanji" src="/poc-parallax/setsuraku-vertical.svg" alt="雪楽" />
           </div>
         </section>
 

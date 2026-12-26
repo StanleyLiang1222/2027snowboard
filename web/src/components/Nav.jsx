@@ -21,8 +21,11 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-onyx-canvas/85 backdrop-blur-md" : "bg-transparent"
+      // 桌機版停在第一頁時先隱藏選單，往下捲才滑出深色底選單；手機版保留漢堡鈕不隱藏
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-onyx-canvas/85 backdrop-blur-md"
+          : "bg-transparent sm:pointer-events-none sm:-translate-y-full sm:opacity-0"
       }`}
     >
       <nav className="mx-auto flex max-w-(--width-page-max) items-center justify-between px-5 py-4">

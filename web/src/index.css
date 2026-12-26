@@ -201,12 +201,15 @@ body.is-mobile #parallax-mobile { display: block; }
 }
 .m-bg { position: absolute; inset: 0; }
 .m-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 手機版標題：SNOW TRAVEL 與 雪楽 直排並列，z-index 低於滑雪者（2），標題壓在人物後面 */
 .m-hero-title {
-  position: relative; z-index: 3;
-  display: flex; flex-direction: column; align-items: center; gap: 4vw;
-  padding: 0 6vw;
+  position: absolute; top: 13svh; left: 50%; z-index: 1;
+  transform: translateX(-50%);
+  display: flex; align-items: flex-start; gap: 3vw;
 }
-.m-hero-title img { width: min(78vw, 420px); height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35)); }
+.m-hero-title img { display: block; width: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35)); }
+.m-wm-snow { height: 66svh; }
+.m-wm-kanji { height: 36svh; margin-top: 23svh; }
 .m-snowboarder {
   position: absolute; left: 50%; bottom: 2%; z-index: 2;
   width: min(65.6vw, 368px); transform: translateX(-50%);
@@ -249,11 +252,4 @@ body.is-mobile #parallax-mobile { display: block; }
   letter-spacing: .08em; text-transform: uppercase; opacity: .8;
 }
 
-#parallax-hud {
-  position: fixed; top: 80px; left: 16px; z-index: 50;
-  font: 12px/1.6 ui-sans-serif, system-ui, sans-serif; color: #3a3a3a;
-  background: rgba(255,255,255,0.9); padding: 10px 14px; border-radius: 8px;
-  max-width: 300px; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-#parallax-hud b { color: #111; }
 
