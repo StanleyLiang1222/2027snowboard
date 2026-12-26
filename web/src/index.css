@@ -253,3 +253,8 @@ body.is-mobile #parallax-mobile { display: block; }
 }
 
 
+
+/* 收折卡片：隱藏 Safari 預設的 details 三角形 */
+summary::-webkit-details-marker {
+  display: none;
+}

@@ -216,28 +216,6 @@ export function Transit() {
             )}
           </Card>
         ))}
-        {transit.passes
-          .filter((pass) => pass.guide)
-          .map((pass) => (
-            <Card key={`${pass.id}-guide`}>
-              <h3 className="font-display text-lg font-medium text-ivory-text">{pass.name}・購買與使用指南</h3>
-              <div className="mt-4 grid gap-5 lg:grid-cols-2">
-                {pass.guide.map((sec) => (
-                  <div key={sec.title}>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-ash-text">{sec.title}</p>
-                    <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed text-ivory-text/90">
-                      {sec.items.map((item, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="text-champagne-gold">・</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          ))}
       </div>
 
       {transit.routeGuides?.map((g) => (
@@ -253,6 +231,35 @@ export function Transit() {
           </Card>
         ))}
       </div>
+
+      {transit.passes
+        .filter((pass) => pass.guide)
+        .map((pass) => (
+          // 預設收合：點標題展開
+          <Card key={`${pass.id}-guide`} className="mt-4">
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                <h3 className="font-display text-lg font-medium text-ivory-text">{pass.name}・購買與使用指南</h3>
+                <span className="shrink-0 text-sm text-champagne-gold transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="mt-4 grid gap-5 lg:grid-cols-2">
+                {pass.guide.map((sec) => (
+                  <div key={sec.title}>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-ash-text">{sec.title}</p>
+                    <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed text-ivory-text/90">
+                      {sec.items.map((item, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="text-champagne-gold">・</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </Card>
+        ))}
     </SectionContainer>
   );
 }
