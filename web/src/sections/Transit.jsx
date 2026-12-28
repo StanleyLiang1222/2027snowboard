@@ -76,12 +76,12 @@ function FareBlock({ f }) {
       )}
       {f.legs && (
         <div className="mt-4 border-t border-slate-border/40 pt-3">
-          {!f.reference && (
+          {f.legsTotal && (
             <p className="text-xs text-ash-text">
               分開買合計 <span className="line-through">大人 {f.legsTotal.adult}・兒童 {f.legsTotal.child}</span>
             </p>
           )}
-          <p className="mt-1 font-medium text-ivory-text">{f.reference ? "分段購買合計（參考）" : "通票價（通しのきっぷ）"}</p>
+          <p className="mt-1 font-medium text-ivory-text">{f.legsTotal ? "通票價（通しのきっぷ）" : `分段購買合計${f.reference ? "（參考）" : ""}`}</p>
           <p className="text-xs text-ash-text">{f.breakdown}</p>
           {price(f.adult, f.child, true)}
         </div>
@@ -336,7 +336,7 @@ export function Transit() {
                     // 多段路線（Day 2、Day 6）：先列各段單買價，再列建議的通票價
                     <tbody key={f.route} className="border-b border-slate-border/20 text-ivory-text/90">
                       <tr className="align-top">
-                        <td className="pt-3 pr-4 whitespace-nowrap" rowSpan={1 + (f.legs ? f.legs.length + (f.reference ? 1 : 2) : 0) + (f.ja ? 1 : 0)}>
+                        <td className="pt-3 pr-4 whitespace-nowrap" rowSpan={1 + (f.legs ? f.legs.length + (f.legsTotal ? 2 : 1) : 0) + (f.ja ? 1 : 0)}>
                           <p className="font-medium text-ivory-text">{f.day}</p>
                           <p className="text-xs text-ash-text">{f.date}</p>
                         </td>
@@ -368,18 +368,18 @@ export function Transit() {
                           <td className="py-1.5 text-right whitespace-nowrap">{l.child}</td>
                         </tr>
                       ))}
-                      {f.legs && f.reference && (
-                        // 參考路線：只列分段合計，不計入總計
+                      {f.legs && !f.legsTotal && (
+                        // 沒有通票的路線（Day 2 新快速＋ハピライン）：只列分段合計
                         <tr className="align-top">
                           <td className="pt-1.5 pb-3 pr-4 pl-3">
-                            <p className="font-medium text-ivory-text">分段購買合計（參考）</p>
+                            <p className="font-medium text-ivory-text">分段購買合計{f.reference && "（參考）"}</p>
                             <p className="text-xs text-ash-text">{f.breakdown}</p>
                           </td>
                           <td className="pt-1.5 pb-3 pr-4 text-right whitespace-nowrap text-champagne-gold">{f.adult}</td>
                           <td className="pt-1.5 pb-3 text-right whitespace-nowrap text-champagne-gold">{f.child}</td>
                         </tr>
                       )}
-                      {f.legs && !f.reference && (
+                      {f.legs && f.legsTotal && (
                         <>
                           <tr className="text-ash-text">
                             <td className="py-1.5 pr-4 pl-3 text-xs">分開買合計</td>
