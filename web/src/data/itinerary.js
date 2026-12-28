@@ -529,7 +529,7 @@ export const days = [
   {
     id: 4,
     date: "01/25 (一)",
-    theme: "福井慢活 ➔ 前進金澤",
+    theme: "前進金澤",
     activities: [
       { time: "上午", text: "搭北陸新幹線直達金澤（約 35 分鐘），參觀金澤車站「鼓門」，再到 mont-bell 金澤店採買（金澤站東口步行約 5 分鐘）" },
       { time: "下午", text: "到 SOKI KANAZAWA（金澤站步行約 15 分鐘，近江町市場旁）放行李後，去近江町市場享受美食" },
