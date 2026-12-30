@@ -1114,7 +1114,7 @@ export const spots = [
         name: "川崎大師（平間寺）",
         nameEn: "Kawasaki Daishi Heikenji",
         photoSlug: "kawasaki-daishi",
-        photo: "/images/川崎大師.png",
+        photo: "/images/川崎大師.webp",
         theme: "family",
         badge: "寺院",
         highlight:
